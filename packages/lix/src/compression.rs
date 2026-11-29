@@ -46,28 +46,26 @@ impl ZstdLevel1Compressor {
 }
 
 #[cfg(target_family = "wasm")]
-#[expect(
-    clippy::unnecessary_wraps,
-    reason = "keep the native and WASM compression APIs identical"
-)]
 pub(crate) fn compress_zstd_level_1(data: &[u8]) -> Result<Vec<u8>, String> {
-    Ok(ruzstd::encoding::compress_to_vec(
-        data,
-        ruzstd::encoding::CompressionLevel::Fastest,
-    ))
+    zrip::compress(data, 1).map_err(|error| error.to_string())
 }
 
 #[cfg(target_family = "wasm")]
-pub(crate) struct ZstdLevel1Compressor;
+pub(crate) struct ZstdLevel1Compressor(Box<zrip::CompressContext>);
 
 #[cfg(target_family = "wasm")]
 impl ZstdLevel1Compressor {
     pub(crate) fn new() -> Result<Self, String> {
-        Ok(Self)
+        zrip::CompressContext::new(1)
+            .map(|context| Self(Box::new(context)))
+            .map_err(|error| error.to_string())
     }
 
     pub(crate) fn compress(&mut self, data: &[u8]) -> Result<Vec<u8>, String> {
-        compress_zstd_level_1(data)
+        self.0
+            .compress(data)
+            .map(|frame| frame.into_owned())
+            .map_err(|error| error.to_string())
     }
 
     pub(crate) fn new_fast() -> Result<Self, String> {
@@ -88,18 +86,9 @@ pub(crate) fn decompress_zstd(
     compressed_payload: &[u8],
     uncompressed_len: usize,
 ) -> Result<Vec<u8>, String> {
-    use std::io::Read as _;
-
     validate_zstd_frame_limits(compressed_payload, uncompressed_len)?;
-    let decoder = ruzstd::decoding::StreamingDecoder::new(compressed_payload)
-        .map_err(|error| error.to_string())?;
-    let output_limit = u64::try_from(uncompressed_len)
-        .unwrap_or(u64::MAX)
-        .saturating_add(1);
-    let mut limited = decoder.take(output_limit);
     let mut output = Vec::new();
-    limited
-        .read_to_end(&mut output)
+    zrip::decompress_frame_into(compressed_payload, &mut output, uncompressed_len)
         .map_err(|error| error.to_string())?;
     Ok(output)
 }
