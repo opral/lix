@@ -3394,7 +3394,6 @@ dependencies = [
  "parking_lot",
  "paste",
  "reqwest",
- "ruzstd",
  "serde",
  "serde_json",
  "serde_urlencoded",
@@ -3417,6 +3416,7 @@ dependencies = [
  "wit-bindgen-rust",
  "xxhash-rust",
  "zip 8.6.0",
+ "zrip",
  "zstd",
 ]
 
@@ -4769,12 +4769,6 @@ name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
-
-[[package]]
-name = "ruzstd"
-version = "0.8.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a7c1c839d570d835527c9a5e4db7cb2198683a988cb9d7293fc8674e6bd58fc8"
 
 [[package]]
 name = "ryu"
@@ -6993,6 +6987,41 @@ dependencies = [
  "crc32fast",
  "log",
  "simd-adler32",
+]
+
+[[package]]
+name = "zrip"
+version = "0.8.31"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c3451f705b66207cab69fefc75eacbd132ce4f79b794dd46e1bbbc090ab8e625"
+dependencies = [
+ "zrip-core",
+ "zrip-decode",
+ "zrip-encode",
+]
+
+[[package]]
+name = "zrip-core"
+version = "0.14.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e272c169a339565f59a6cbef7095b21450c0b745c73445ecd4ba2b4735626b53"
+
+[[package]]
+name = "zrip-decode"
+version = "0.8.23"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "044e3b74d640997a7bc77902ee11983d51d9e6494b5cdf4ef587142a7b1d0e3b"
+dependencies = [
+ "zrip-core",
+]
+
+[[package]]
+name = "zrip-encode"
+version = "0.10.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4214e805c6a36a8480ae461fb2a58797a3cc13c3ad0cc584b7b9fc4fdc7e45e0"
+dependencies = [
+ "zrip-core",
 ]
 
 [[package]]

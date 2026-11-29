@@ -262,7 +262,7 @@ tokio = { version = "1", features = ["rt", "rt-multi-thread", "sync", "time"] }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
 
 [target.'cfg(all(target_family = "wasm", not(all(target_os = "wasi", target_env = "p2"))))'.dependencies]
-ruzstd = { version = "0.8", default-features = false, features = ["std"] }
+zrip = { version = "0.8.31", default-features = false, features = ["std"] }
 
 [target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
 wasm-bindgen-futures = "0.4"
